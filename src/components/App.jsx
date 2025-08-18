@@ -4,7 +4,7 @@ export const App = () => {
   return (
     <>
         <div className="container">
-            <h1>Hola</h1>
+            <h1>Test</h1>
         </div>
     </>
   )
