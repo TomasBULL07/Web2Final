@@ -1,19 +1,40 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Container, Form, Button, Card, Navbar } from 'react-bootstrap';
 import './LoginForm.css'; 
+//import { useNavigate } from 'react-router-dom'
 
+import {
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  GoogleAuthProvider
+} from 'firebase/auth'
+import { auth } from '../Config/firebase-config';
 
+export const LoginForm = () => {
+  const [loginEmail, setLoginEmail] = useState('')
+  const [loginPass, setLoginPass] = useState('')
+  const [userInfo, setUserInfo] = useState('')
+  //const navigate = useNavigate()
 
-const LoginForm = () => {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const login = async () => {
+        try {
+        const user = await signInWithEmailAndPassword(auth, loginEmail, loginPass)
+        console.log(user)
+        //navigate('/main') 
+    } catch (error) {
+        console.error(error.message)
+  }
+}
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log('Correo electrónico:', email);
-        console.log('Contraseña:', password);
-        alert('Intentando iniciar sesión con: ' + email);
-    };
+  useEffect(() => {
+    onAuthStateChanged(auth, (currentUser) => {
+      setUserInfo(currentUser)
+    })
+  }, [userInfo])
+
+/*    const logout = async () => {
+    await signOut(auth) 
+  } */
 
     return (
         <div className="login-background">
@@ -50,13 +71,13 @@ const LoginForm = () => {
                 <Card className="login-card"> 
                     <Card.Body>
                         {/* El formulario y los botones/enlaces de login van aquí */}
-                        <Form onSubmit={handleSubmit}>
+                        <Form onSubmit={login}>
                             <Form.Group className="mb-3" controlId="formBasicEmail">
                                 <Form.Control
                                     type="email"
                                     placeholder="Correo electrónico" 
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
+                                    value={loginEmail}
+                                    onChange={(e) => setLoginEmail(e.target.value)}
                                     className="login-input"
                                 />
                             </Form.Group>
@@ -65,8 +86,8 @@ const LoginForm = () => {
                                 <Form.Control
                                     type="password"
                                     placeholder="Contraseña" 
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
+                                    value={loginPass}
+                                    onChange={(e) => setLoginPass(e.target.value)}
                                     className="login-input"
                                 />
                             </Form.Group>
@@ -95,6 +116,8 @@ const LoginForm = () => {
                         <div className="text-center mt-2">
                             <span className="no-account-text">¿No tienes una cuenta?</span>{' '}
                             <a href="#" className="register-link">Regístrate</a>
+                            
+                            
                         </div>
                     </Card.Body>
                 </Card>
