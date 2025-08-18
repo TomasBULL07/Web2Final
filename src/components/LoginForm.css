@@ -1,0 +1,169 @@
+/* Fondo de toda la página de login */
+.login-background {
+    background-color: #212121; 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    /* APLICA LA FUENTE PRINCIPAL AL CONTENEDOR GENERAL */
+    font-family: 'Roboto', sans-serif; 
+}
+
+/* Estilos de la barra de navegación superior */
+.top-navbar {
+    background-color: #212121 !important; 
+    padding: 1rem 0; 
+    font-family: 'Montserrat', sans-serif; 
+    font-weight: 700; 
+}
+
+.top-navbar .navbar-brand {
+    color: white !important; 
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+}
+
+.top-navbar .logo-placeholder {
+    font-size: 1.5em; 
+    margin-right: 10px;
+    line-height: 1; 
+}
+
+/* Contenedor principal del formulario y texto de bienvenida para centrado */
+.min-vh-100 { 
+    flex-grow: 1; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+/* ESTILOS CLAVE PARA EL CUADRO DEL FORMULARIO (.login-card) */
+.login-card {
+    background-color: #3e3e3e !important; 
+    border-radius: 25px !important; 
+    padding: 25px 30px; 
+    width: 100%;
+    max-width: 400px; 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); 
+    border: none; 
+    box-sizing: border-box; 
+    margin-bottom: 20px; 
+}
+
+/* Estilos de los textos de bienvenida y marca */
+.welcome-section-outside {
+    margin-bottom: 40px; 
+}
+
+.welcome-text {
+    color: #f8f9fa; 
+    font-size: 1.75rem; 
+    margin-bottom: 0.5rem;
+    font-family: 'Montserrat', sans-serif; 
+    font-weight: 700; 
+    text-align: center; 
+}
+
+.brand-name {
+    color: #ff6f00; 
+    font-size: 2.5rem; 
+    font-weight: bold; 
+    margin-bottom: 0.75rem;
+    font-family: 'Montserrat', sans-serif; 
+    text-align: center; 
+    display: block; 
+    width: 100%; 
+}
+
+.tagline {
+    color: #f8f9fa; 
+    font-size: 1.75rem; 
+    margin-bottom: 2rem; 
+    font-family: 'Roboto', sans-serif; 
+    font-weight: bold; 
+    text-align: center; 
+}
+
+/* Estilos de los campos de entrada (Correo y Contraseña) */
+.login-input {
+    background-color: #444444 !important; 
+    color: #f8f9fa !important; 
+    border: 1px solid #555555 !important; 
+    border-radius: 10px !important; 
+    padding: 14px 18px !important; 
+    font-size: 1.05rem !important;
+    font-family: 'Roboto', sans-serif; 
+    font-weight: 400;
+}
+
+.login-input::placeholder {
+    color: #a7a7a7 !important; 
+    opacity: 0.8; 
+    font-family: 'Roboto', sans-serif; 
+}
+
+/* Estilos del botón "Entrar" */
+.login-button {
+    background-color: #ff6f00 !important; 
+    border-color: #ff6f00 !important; 
+    color: white !important;
+    padding: 14px 20px !important; 
+    font-weight: 700 !important; 
+    font-size: 1.1rem !important;
+    border-radius: 10px !important; 
+    font-family: 'Montserrat', sans-serif; 
+}
+
+.login-button:hover {
+    background-color: #e65c00 !important; 
+    border-color: #e65c00 !important;
+}
+
+/* Estilos del separador 'o' */
+.separator {
+    color: #f8f9fa; 
+    font-size: 1rem;
+    font-weight: 500; 
+    font-family: 'Roboto', sans-serif; 
+}
+
+/* Estilos del botón "Acceder de otra forma" */
+.other-login-button {
+    background-color: #555555 !important; 
+    border: 1px solid #6c757d !important; 
+    color: white !important;
+    padding: 14px 20px !important;
+    font-size: 1.05rem !important;
+    border-radius: 10px !important; 
+    font-family: 'Montserrat', sans-serif; 
+    font-weight: 500; 
+}
+
+.other-login-button:hover {
+    background-color: #6a7177 !important; 
+    border-color: #6a7177 !important;
+}
+
+/* Estilos de los enlaces de texto */
+.forgot-password-link,
+.register-link {
+    color: #ff6f00 !important; 
+    text-decoration: none; 
+    font-size: 0.95rem;
+    font-family: 'Roboto', sans-serif; 
+    font-weight: 500;
+}
+
+.forgot-password-link:hover,
+.register-link:hover {
+    text-decoration: underline; 
+}
+
+.no-account-text {
+    color: #f8f9fa; 
+    font-size: 0.95rem;
+    font-family: 'Roboto', sans-serif; 
+    font-weight: 400;
+}
